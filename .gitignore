@@ -43,3 +43,6 @@ next-env.d.ts
 # local design captures, not site assets
 /design-ref
 /.playwright-mcp
+
+# local gallery source dumps, not site assets
+/.gallery-incoming
