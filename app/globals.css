@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #FFF7F5;
+  --color-cream-deep: #f3ece4;
+  --color-ink: #142033;
+  --color-navy: #3E4B5B;
+  --color-orange: #ff9000;
+  --color-orange-deep: #de620c;
+  --color-muted: #5e5853;
+  --color-line: #eadfd4;
+  --color-gold: #f0b429;
+  --color-lilac: #c4b5fd;
+  --color-sage: #b7cbb0;
+  --color-sky: #8eb6e8;
+  --color-blush: #f3b4c8;
+  --color-slate: #586372;
+  --color-card-navy: #11162c;
+  --color-charcoal: #1c2128;
+  --color-card-orange: #fc8300;
+  --color-card-coral: #fd5a2d;
+  --color-card-muted: #989898;
+  --color-card-orange-ink: #4c2900;
+  --color-card-coral-ink: #811b00;
+  --font-sans: var(--font-jakarta);
+  --font-playpen: var(--font-playpen-sans);
+  --font-lexend: var(--font-lexend-sans);
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-jakarta), sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 3px;
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.hero-rise {
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise {
+    animation: none;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 180s linear infinite;
+}
+
+@keyframes gallery-rise {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.gallery-rise {
+  animation: gallery-rise var(--gallery-duration, 36s) linear infinite;
+}
+
+.gallery-rise-reverse {
+  animation: gallery-rise var(--gallery-duration, 42s) linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .gallery-rise,
+  .gallery-rise-reverse {
+    animation: none;
+  }
+}
+
+@property --program-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes program-ring-spin {
+  to {
+    --program-angle: 360deg;
+  }
+}
+
+.program-card {
+  position: relative;
+  isolation: isolate;
+  padding: 6px;
+  background: var(--card-fill);
+  transition:
+    border-color 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Gradients can't be transitioned, so the ring lives on its own layer and fades in. */
+.program-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--program-angle),
+    var(--color-sky),
+    var(--color-sage),
+    var(--color-gold),
+    var(--color-blush),
+    var(--color-lilac),
+    var(--color-sky)
+  );
+  opacity: 0;
+  transition: opacity 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  /* Paused rather than removed, so the angle never snaps back to 0 on hover in or out. */
+  animation: program-ring-spin 6s linear infinite paused;
+}
+
+.program-card:hover,
+.program-card:focus-within {
+  border-color: transparent;
+  box-shadow: 0 0 28px color-mix(in srgb, var(--color-lilac) 45%, transparent);
+}
+
+.program-card:hover::before,
+.program-card:focus-within::before {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+.program-button {
+  transition: all 350ms ease;
+  --button-shadow: linear-gradient(
+    168deg,
+    color-mix(in srgb, var(--tone) 62%, white) 0%,
+    color-mix(in srgb, var(--tone) 72%, black) 42%,
+    color-mix(in srgb, var(--tone) 72%, black) 100%
+  );
+  position: relative;
+  z-index: 0;
+  color: color-mix(in srgb, var(--tone) 75%, var(--color-ink));
+}
+
+.program-card[data-tone="gold"] .program-button {
+  --button-shadow: linear-gradient(168deg, #e8c85e 0%, #cd9400 42%, #cd9400 100%);
+}
+
+.program-button::before,
+.program-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.program-button::before {
+  background: var(--button-shadow);
+  transform: translate(9px, 6px);
+}
+
+.program-button::after {
+  background: color-mix(in srgb, var(--tone) 22%, white);
+}
+
+.program-button:hover,
+.program-button:focus-visible {
+  /* color: #fef8e0; */
+  transition: all 350ms ease;
+  --button-shadow: linear-gradient(168deg, #2c3463 0%, #2c3463 42%, #2c3463 100%);
+}
+.program-card[data-tone="gold"] .program-button:hover {
+  transition: all 350ms ease;
+  --button-shadow: linear-gradient(168deg, #2c3463 0%, #2c3463 42%, #2c3463 100%);
+}
+
+
+.liquid-glass {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-cream) 88%, white),
+    color-mix(in srgb, white 94%, transparent)
+  );
+  border: 1px solid color-mix(in srgb, var(--color-slate) 14%, white);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 80%, transparent),
+    0 8px 24px color-mix(in srgb, var(--color-ink) 4%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  backdrop-filter: blur(16px) saturate(1.15);
+}
+
+.pillar-stack {
+  --pillar-peek: 0.625rem;
+  --pillar-front: 21.8rem;
+  --pillar-reveal: calc(13.0625rem - 6rem);
+}
+
+.pillar-card {
+  position: sticky;
+  top: var(--pillar-top);
+  z-index: var(--pillar-z);
+  width: calc(78.4% + var(--pillar-i) * 5.4%);
+  min-height: calc(var(--pillar-front) + (4 - var(--pillar-i)) * var(--pillar-peek));
+}
+
+.pillar-card + .pillar-card {
+  margin-top: calc(var(--pillar-reveal) - (var(--pillar-front) + (5 - var(--pillar-i)) * var(--pillar-peek)));
+}
+
+@media (min-width: 48rem) {
+  .pillar-card {
+    top: var(--pillar-top-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .program-card::before {
+    animation: none;
+  }
+
+  .pillar-card {
+    position: static;
+    min-height: 13.0625rem;
+  }
+
+  .pillar-card + .pillar-card {
+    margin-top: 0;
+  }
+
+  .pillar-card:last-child {
+    min-height: 21.8rem;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .pillar-card {
+    position: static;
+    width: 100%;
+    min-height: 0;
+  }
+
+  .pillar-card + .pillar-card {
+    margin-top: 0.75rem;
+  }
+}

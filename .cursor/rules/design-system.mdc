@@ -1,0 +1,52 @@
+---
+description: Design system for The Curve Africa site when implementing Figma frames
+globs: app/**/*.{tsx,css},components/**/*.tsx,lib/**/*.ts
+alwaysApply: true
+---
+
+# The Curve Africa design system
+
+The visual direction comes from the Figma file `The Curve Africa Website Redesign` (`GPwmzHqQlitIEeXEiZyNiw`). Match that file. Do not restyle the site.
+
+## Tokens
+
+Colors, type, and motion live in [app/globals.css](app/globals.css) under Tailwind `@theme`. Use the token names (`bg-cream`, `text-navy`, `bg-orange`, `text-muted`, `border-line`). Do not add one-off hex values in components.
+
+Type is Plus Jakarta Sans, loaded in [app/layout.tsx](app/layout.tsx) as `--font-jakarta`. One family for headlines and body. Headlines are bold, tight, and sentence case.
+
+## Components
+
+Shared UI is in [components/](components/):
+
+- `Header` and `Footer` wrap every page from the root layout
+- `Logo` / `Mark` for the orange C mark
+- `PillLink`, `Eyebrow`, `CodeDoodle`, `NoteDoodle` in `components/ui.tsx`
+- `ApplyForm`, `ContactForm`, `WaitlistForm` for the interactive forms
+- `LearningToggle` and `GraduateCarousel` for the homepage interactions
+- Page copy and lists live in [lib/content.ts](lib/content.ts)
+
+Compose these. Do not recreate buttons, nav, or form fields per page.
+
+## Framework
+
+Next.js App Router, TypeScript, Tailwind CSS v4, and `motion` for the hero entrance, the mobile menu, and the Physical / Virtual toggle. Honor `prefers-reduced-motion`. Styling is Tailwind only.
+
+## Assets
+
+Photographs are local files in [public/images/](public/images/). Doodles and the logo are inline SVG. Do not hotlink Figma URLs.
+
+Figma export was blocked for this file (`can_edit: false`), so the photographs currently in `public/images` are stand-ins, not the frame assets. When edit access is available, replace those files with the frame photographs and keep the same paths. Do not redraw the doodles if an exported SVG exists.
+
+## Responsive
+
+Desktop frames are 1440 wide. Content sits in `max-w-6xl`. Small screens stack the program grid, the mission/vision pair, the learning section, and collapse navigation into the menu button.
+
+## Routes
+
+- `/` Home
+- `/about`
+- `/programs` and `/programs/[slug]` for frontend, backend, product-design, product-management, data-analytics, quality-assurance
+- `/community`, `/techfair`, `/gallery`, `/contact`
+- `/apply`, `/waitlist`
+
+The Sketch Board in the Figma file is not part of the site.
