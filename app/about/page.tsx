@@ -185,7 +185,7 @@ export default function AboutPage() {
       <section className="bg-cream px-4 py-16 sm:px-8 lg:px-30">
         <div className="mx-auto grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <Image
-            src="/images/Frame%201142%20(2).png"
+            src="/images/studout.png"
             alt="A facilitator teaching a class"
             width={1912}
             height={2003}
