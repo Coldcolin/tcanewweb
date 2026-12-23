@@ -313,10 +313,10 @@ export function HomePage() {
       <section className=" ">
         <div className="mx-auto grid items-center gap-10 px-4 py-20 sm:px-8 lg:grid-cols-2 lg:px-30">
           <Image
-            src="/images/Frame%201142.png"
+            src="/images/studout.png"
             alt="A cohort gathered outdoors"
-            width={2549}
-            height={2655}
+            width={1912}
+            height={2003}
             className="h-full w-full rounded-4xl object-cover"
           />
           <div className="h-full">
