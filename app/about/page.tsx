@@ -125,7 +125,7 @@ export default function AboutPage() {
               className="absolute top-0 left-16 z-10 h-16 w-16 -translate-x-1/2 -translate-y-1/2"
             />
             <p className="relative z-10 leading-7 text-muted">
-              To train over 10,000 of Africa&apos;s next generation of tech talent through accessible, practical, and industry-relevant education, mentorship, and opportunities that equip people with the skills and confidence to build meaningful careers and create solutions that drive progress.
+            To train 10,000 tech talents by 2032 including 50% women, ensuring 2000 trained talents lead dignifying lives through quality jobs, entrepreneurship and innovation.
             </p>
           </article>
         </div>
@@ -143,7 +143,7 @@ export default function AboutPage() {
               className="absolute top-0 right-16 z-10 h-16 w-16 translate-x-1/2 -translate-y-1/2"
             />
             <p className="relative z-10 leading-7 text-muted">
-              To build Africa&apos;s most empowered generation of technology professionals and innovators by creating an ecosystem where learning, mentorship, and opportunity come together to unlock human potential. We envision a future where African talent is not only equipped with world-class skills but is also confident, supported, and positioned to lead global innovation.
+            To build the world&apos;s most empowered generation of technology professionals and innovators from Africa.
             </p>
           </article>
         </div>

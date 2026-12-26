@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Lexend, Playpen_Sans_Hebrew, Plus_Jakarta_Sans } from "next/font/google";
+import { Lexend, Playpen_Sans, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { SiteChrome } from "@/components/site-chrome";
 import { SmoothScroll } from "@/components/smooth-scroll";
@@ -11,7 +11,7 @@ const jakarta = Plus_Jakarta_Sans({
   weight: ["500", "600", "700", "800"],
 });
 
-const playpen = Playpen_Sans_Hebrew({
+const playpen = Playpen_Sans({
   variable: "--font-playpen-sans",
   subsets: ["latin"],
   weight: "700",

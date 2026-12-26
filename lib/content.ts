@@ -211,7 +211,7 @@ export const people = [
   {
     firstName: "Nneoma (Blessing)",
     lastName: "Ndukwe",
-    role: "Data Analysis Instructor",
+    role: "Product Management Instructor",
     tint: "bg-[#FFEDD6]",
     image: "/images/nneoma.jpeg",
   },
@@ -388,7 +388,7 @@ export const faqs = [
 ];
 
 export const contactDetails = {
-  address: ["Unexor House, 13A, Oshodi", "By Covenant Road, Shop, Tinubu Island, Lagos"],
+  address: ["Umuze House, 12A, Oshodi, By Coconut B/Stop, Tincan Island, Apapa, Lagos, Nigeria"],
   email: "thecurveafrica@gmail.com",
   phone: "+234 900 000 0000",
 };
